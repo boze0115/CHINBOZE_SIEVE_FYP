@@ -1,0 +1,127 @@
+135847de6d9cecb8676439abe116628e6ea78528a793b43a67e0c330fd1a52ab  exposure_windows.py
+89f64ce52e013f079a9b325ca5ca2f06b0f462212de7b486200ca1b84b77a639  train_v9.py
+0416f345989ede0cb5239fbf9de8a275b815e4f5ae0ae7051333ec499494dd5a  v9data.py
+f135a634e630f737fff3912cf1fb67250b64178cb4e8c95a08d9979c65b21d42  v9enc.py
+c0afdab94554572a984ebe3fe24a43d501cea357677aaed5a10e806949985015  v9mask.py
+4659ff4f60ae3596ba0f478d29149950a784ffae06c82d39cb264d8447215c3d  masked_v9.py
+4eb06d47758993d7a1feab88186f40f822c1ac06eb1f6463ac281eea3973d6fd  events_v9.py
+300ac4d4a35d0ca2bf44a20074e1c22ef502e372cb42e7f6ac557eceeefdb68a  ../05_features/features_v9.py
+# CODE FREEZE r6b before PT Run 2 test (3 Nov 2026): test report carries TP/FP/FN, precision, F1 (same definitions as validation)
+# r7 freeze (5 Nov 2026, after r7.1a code review; before the run3 real fit)
+efb9554efccca24406af691a113523d40f27d83aac72152a7086a1cd719dc05b  v9kind.py
+a538116fbe7c9ffa20319d4cd652afd4cc8f57b12b8f9fd185745c0dec221e40  train_r7.py
+# r8 freeze (5 Nov 2026, after code review; before the run4 real fit)
+4d0b518e5c7491610933c7f42cec2284994cc681e67a481cf2493485ada4ee95  train_r8.py
+# r9 freeze (5 Nov 2026, after code review; before the run5 real fit)
+1494ff67f9985a178c413ee11eca29aa45b8d242d6df471a5215a5caadc49a8e  train_r9.py
+# r10 freeze (5 Nov 2026, after code review; before the run6 real fit)
+46e0569603ff74b3802be30bef04683f3e290ed9a00c6ac64deb0c0cc2bc6f42  train_r10.py
+# r11 freeze (6 Nov 2026, after code review; before the run7 real fit)
+# r12 freeze (6 Nov 2026, code verified after its inner fit/check/m1b; before the r12 evaluation)
+# r13 freeze (6 Nov 2026, after code review; before the run9 real fit)
+2335d4bed2f2eadb7905ec170fda2cb6def071c95267564860b45bf9bd566492  train_r13.py
+# r14 freeze (6 Nov 2026, after code review; before the run10 real fit)
+e77bc7aa621a07845497cc6a15f46d0c92cfb2fa593aee4bf12690fcef4aad60  train_r14.py
+# r15 freeze (8 Nov 2026, baselines only; after code review; before the run11 real fit)
+42ad39de0c934d19698982bdf60e0f48c953e0f9b958fa317436d6e0fa1a4968  train_r15.py
+# r16 freeze (8 Nov 2026, analysis only; after code review; before the real r16 run)
+# r16b freeze (9 Nov 2026, analysis only; after code review + r16b.6a order fix; before the real r16b run)
+# r16c freeze (9 Nov 2026, analysis only; after code review; before the real r16c run)
+# r17 freeze (9 Nov 2026, investigation only; after code review + r17.6 decision rules; before the real r17 run)
+# r18 freeze (9 Nov 2026, code after review; curdir caches added after the .venv9 rebuild, before the real fit)
+3c7105238707cf7011ced15215a75b217e770b22a3c5e16ba6e0360440b57931  train_r18.py
+cedaae9dbaa65e7a0387225bf653b8d6a9c5c47bdd1412b57f815472ec2a55d3  cache/pt_events_curdir_v2.pkl
+16b19839e9a8f05b81f8463bb519a5928fbdd3c6e72fadc8c7def6f910f89950  cache/pt_events_curdir_v4.pkl
+86a76ac75f4a4a6dafb8aff7a5e6440ec83501c98d9501732d66eff0c07365a2  cache/pt_events_curdir_v5.pkl
+b06e112f89c96e4250f34b399422844a9022b99fdcfec5bf9412c1fc7bf133be  cache/pt_events_curdir_v6.pkl
+aeb4cb1fbb71ffc8ae47a9160574683592a5a460ed75f7242d71303093cb4e7a  cache/pt_events_curdir_v7.pkl
+176c86fa0b38d19bfd6ea10d329209fa69bc3ab63de2153229944bbfd9deed16  cache/pt_events_curdir_v8.pkl
+2da68eb7371131c84df3bb84100a5907cbd2c827ed0442e3a24638520f4a5f33  cache/pt_events_curdir_v9.pkl
+072bb86ab29edce34928764f6cb6981d0e95a90ef5dc8dcb2f2c9cd6171ede2d  cache/pt_events_curdir_v10.pkl
+# r18.6 freeze (9 Nov 2026, D-only sensitivity code after review; before the RAWD fit and any r18 evaluation)
+c93be1e76e0103ed9effa9aa55a002130a226f910d57bc7b4cc6c0eee8351e20  train_r18d.py
+# r20 freeze (9 Nov 2026, analysis only; after code review; before the real r20 run)
+# r20b freeze (9 Nov 2026; read-only diagnostic, frozen after its run - see r20b outcome)
+# r20c freeze (9 Nov 2026; hash-checked after the run, hashes equal to those reported before it - see r20c outcome)
+fc7ad50986c69c1aff30645816fc39bf459017b5cbfa1d85fe4c21c13704cabc  train_r20c.py
+# r21 freeze (10 Nov 2026; hash-checked after the run, equal to the hashes reported before it - see r21 outcome)
+# r21b freeze (10 Nov 2026; hash-checked after the run, equal to the hash reported before it - see r21b outcome)
+# r22 freeze (10 Nov 2026; hash-checked after the run, equal to the hashes reported before it - see r22 outcome)
+# r22b freeze (10 Nov 2026; hash-checked after the run, equal to the hashes reported before it - see r22b outcome)
+# r23 freeze (10 Nov 2026; hash-checked after the run, equal to the hashes reported before it - see r23 outcome)
+355fd40fa379ae196fa44c8a6ae3745a7b3f32f666f1bb5462d56c9b507c0cd3  train_r23.py
+# T1 freeze (11 Nov 2026; code reviewed by the plan owner BEFORE any real run; phase 1 output hash to be added before phase 2)
+73cded10605b9b6ac659de48f514f04339177783527786f30b71e4d74ae417d6  t1_freeze.py
+ca7df42374ca22f2b0ad0b1ebd00c421d01a4a4841c90697058bcf02aa4b8889  t1_test.py
+# T1 phase 1 output (12 Nov 2026; thresholds and calibrators from inner-fold outputs only; registered before phase 2)
+1b8df104f63ec32a722429fb5ed744155ee37e145e009e61bd2823f96a06ef01  runs/pt/t1/frozen_thresholds.json
+# r24 freeze (13 Nov 2026; code reviewed by the plan owner BEFORE the run)
+# r25 freeze (13 Nov 2026; code reviewed by the plan owner BEFORE any real fit)
+7b09bbcdcf3999f461babfbfb062acdc7be48b94e81efba807cc528ebde4c2c0  review/t1/t1_B_stress_M1b_M2.csv
+3fdd995af7f1d8845005c945a6cdd494593775165b2643aa14d25f2b8939ce21  review/t1/t1_bootstrap_ci.csv
+ce8f9fb7d2cebe409d501a153232ec2855bff7c6fab02c6b40884133e3b24cee  review/t1/t1_calibration_curves.csv
+2aa559552a2917f480fc16b4c18978ac3eca64228e63e2e1cef9fc23ffe761ff  review/t1/t1_metrics_W080.csv
+86d8caae8c3de22aaa0fb66d2511517081a3174a50b875309a8eb30e72f2ba0d  review/t1/t1_worst_fold.csv
+a04a82eebacda64a75ff45d1d7f75ac27d3e7b2580e79509f0074e2ee35296ed  review/r26/r26_global_families.csv
+7255f753196660bb624e562cdd2deab64571f132646522f58af967368634efae  review/r27/r27_feature_glossary.csv
+ea161a1d84d7e17ee1dde13c48a42084cc423a69abea9b5d24e66f899fe6e473  gui/build_bundle.py
+b14fb9775dfb39ef189b4ee00cccc8f566e3b686c3d2131fa7a5f508fe28a0a0  gui/bundle/bundle_manifest.json
+d1e36ad2be757cd62251d8008b6aad823aa3ba615f4e088c1f2fe5bb1d287785  gui/bundle/demo_bundle_D.joblib
+60fe3fd39c66a30e946b3e91268ec1c5164c90b0b238677a35ca25166526b9aa  gui/importer.py
+d10a90740cdd5293d647e51d72dc4e4095739cd59f69251180db3977c8e50293  gui/explain.py
+23171fcfe468cb551a2a297061ba0e39ff65a45e49dc295a19a77d801accc005  gui/app.py
+a33a16c81c2dc4acb236e1e7a27d56ebcc3270dcd4ecca41aa836060ef10da21  gui/app_lib.py
+01a30a423d7cedb8e3e082b5f5bcaa1aabd78065e73b10f899d452e1a5350020  gui/app_replay.py
+7b397c70f714210833fda0b3031dbce18c351321d2cd35771d9e47e6eba1ee28  gui/app_console.py
+3bee0148d3db073f885567127cb8a1a00eef3b622dacd621fe61b0fd3db7db15  gui/app_card.py
+f598c51f06afdc96e40c9f50c3aad248daa05bc2dc6bdde06bf5b6522d19aee0  gui/app_import.py
+6dce1890a01955a5d30601f8dc8d52888337427132abba34f23612dbe42bff32  gui/app_timeline.py
+d654f64059563c3468254d92b12769d23e110d47f671db5f0afd3911631d65fa  gui/app_model.py
+d51f0e28685cc991627691a9b80ea8d34bb8d673d99a67f6089afbd229f37a55  gui/.streamlit/config.toml
+eaff7a3bdcb14143012947c49f82aa907fcbd9e3a4541fd1bcade34789b8e2d2  gui/telemetry_ref.py
+e858b715ef4b5ec8576164c4a0badb897ae0d68521798b769f24f99af7017053  gui/telemetry_ref.json
+3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345  gui/static/fonts/OFL-inter.txt
+403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b  gui/static/fonts/OFL-jetbrains-mono.txt
+18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943  gui/static/fonts/OFL-space-grotesk.txt
+5700b29d6914cff7adef256b850575277cbea3bf4b65c9d81574f0bd345d97a7  gui/static/fonts/SOURCES.txt
+34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956  gui/static/fonts/inter-latin-ext-wght-normal.woff2
+3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62  gui/static/fonts/inter-latin-wght-normal.woff2
+79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e  gui/static/fonts/jetbrains-mono-latin-ext-wght-normal.woff2
+18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e  gui/static/fonts/jetbrains-mono-latin-wght-normal.woff2
+952dddb45d2f96f71cbf3b7f510b24379afc3c89ea02fcf89d377b45d62c0166  gui/static/fonts/space-grotesk-latin-ext-wght-normal.woff2
+0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d  gui/static/fonts/space-grotesk-latin-wght-normal.woff2
+38a60c2e607f172679cef49d3825686554c131fd7216b558e9005cf12109f0eb  gui/indicator_ref.json
+32211c998c9d3e80f43e5cc808b14b830bebda2db01c3546eb2f9093b8f91b3e  gui/attack_map.py
+d83328c60653254292d609e320cadd820692aba0de158b502a36dcd7a8b443e8  gui/llm_significance_v1.json
+adf1814f96ba640fc4a71c71b4b3882eaf50b132ba0cd58a34727618d34641fd  gui/llm_summary.py
+0204f9f244bab7421b0a53ce5e87bdfe4bf1c62fbca0f1ae6c958ff9e5081000  gui/llm_prompt_v1.txt
+956a7ac4dbb2e1f8acbb2daa74efa2a00ed0e9d268cf3782be3fbb0e47fc6c6e  gui/llm_config.json
+e292e66dd8314b0ad31df0efccd0d1afe77ac144669c0d1aebf6e7c8090de951  gui/llm_prompt_v2.txt
+40a5cba8398e775788ce6699417bdd2859ef3650bde566b882f567f35f3d02af  gui/llm_prompt_v3.txt
+6d562b102059960b45c1d21af387499e82633c04c1d0e664d6a210e1c1fa29b7  gui/llm_v3.py
+# L5 accepted (29 Nov 2026): GUI on prompt v3.1 (v3 request unchanged, models sentence by code); used_v3 = the code that produced the v3 results
+7758d73ed18be806db19f3da04497917c6c6268582ebcc9676151715fbcb757f  gui/llm_v31.py
+# L5 Windows offline re-check (29 Nov 2026, 22:14 local)
+# A/B review helper (29 Nov 2026)
+# A/B review material (29 Nov 2026, before any rating)
+# A/B files received, AI-completed (not counted)
+# L6 explanation library (approved 29 Nov 2026)
+# L6/L6b accepted + official Windows re-check of v3.2 (1 Dec 2026); used_v32 = the code of that check (kept before the final UI round)
+072ce63e87b075d6dcb58edc02de22142475a5d87216af0f7ce25c3c696a66a2  gui/llm_v32.py
+d28c968bc7c5e229e0cfaaf3b208f87f97753996ac89019c152931bfcec49e06  gui/llm_library_v2.json
+# L7 prompt v4 (pre-registered 1 Dec 2026)
+# L7/L7b + v4 evaluation (1 Dec 2026) - v4 NOT adopted (Q5 failed); GUI stays v3.2
+ed3c45f21e5aff25ea4c1a19cc3a33bce98680fd1bd74f495297df8bc5f23c52  gui/llm_v4.py
+57205715aa11750274e55883644c283d2513f844c34b3495f5bac665bce3eee2  gui/llm_prompt_v4.txt
+# L8 prompt v4.1 (pre-registered 1 Dec 2026)
+# L8 prompt v4.2 (pre-registered 1 Dec 2026; v4.1 withdrawn before sending)
+# L8 v4.2 evaluation (1 Dec 2026) - NOT adopted (P1/P4 failed on TEST B); GUI stays v3.2
+cb397170e06778223dfd4ccb61a960b24c75e15a5b11b24869b34f9559745289  gui/llm_v42.py
+95e0c5ffe664fa721bc247e73e37be4709e95cd05e1fecec52e8f62322c3c9a6  gui/llm_prompt_v42.txt
+# L9 prompt v4.3 (pre-registered 1 Dec 2026)
+# L9 accepted (1 Dec 2026)
+5b6ef54e833936ae1b8f92ea56c1a15002c82fa7212f6aab4525b9b0eff95d05  gui/llm_v43.py
+3d25a2c81c7a39228d5455bf47bbbd157efcad7d21678f7e3e5e0bf6710f3514  gui/llm_prompt_v43.txt
+# v4.3 adopted (1 Dec 2026): TEST C / TEST A outputs, previous config
+# L10 accepted (2 Dec 2026): pre-change copies + screenshots
+# L11 + L11b accepted (2 Dec 2026): pre-change copies + screenshots

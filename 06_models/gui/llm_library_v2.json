@@ -1,0 +1,199 @@
+{
+ "name": "SIEVE L6 explanation library (v3.2): the \"Why it is suspicious\" text, one reviewed sentence per rule branch / tactic",
+ "version": "v2",
+ "date": "2026-11-29",
+ "approved": "wording approved by the student (Chin) on 29 Nov 2026, before any v3.2 output existed",
+ "source": "rewritten from gui/llm_significance_v1.json (branches) and gui/indicator_ref.json tactics[*].why (tactic level); source_why = the exact v1 / indicator_ref text the facts carry",
+ "rules": [
+  "every sentence has a real hedge (can / could / may)",
+  "every impact stem also occurs in its source text(s) or tactic name",
+  "no banned or harm word, no awkward phrase, no other ATT&CK tactic name",
+  "<= 30 words per sentence (every group combination included)"
+ ],
+ "groups": {
+  "impact_restore": {
+   "tactic": "Impact",
+   "template": "Ransomware and data-wiping programs commonly {parts} just before encrypting or destroying data, so the system could not be restored."
+  },
+  "cred_store": {
+   "tactic": "Credential Access",
+   "template": "Password hashes and secrets in {parts} could be cracked or reused to log on to other machines."
+  },
+  "pers_autostart": {
+   "tactic": "Persistence",
+   "template": "{parts} can make a program start again automatically after a reboot or logon, so access could survive a restart."
+  },
+  "de_disguise": {
+   "tactic": "Stealth",
+   "template": "{parts} can disguise what a command does."
+  }
+ },
+ "branches": {
+  "impact_vss": {
+   "tactic": "Impact",
+   "source_why": "Ransomware and data-wiping programs commonly delete shadow copies just before encrypting or destroying data, so the system cannot be restored.",
+   "group": "impact_restore",
+   "part": "delete shadow copies"
+  },
+  "impact_wbadmin": {
+   "tactic": "Impact",
+   "source_why": "Ransomware and data-wiping programs commonly delete backups just before encrypting or destroying data, so the system cannot be restored.",
+   "group": "impact_restore",
+   "part": "delete backups"
+  },
+  "impact_bcdedit": {
+   "tactic": "Impact",
+   "source_why": "Ransomware and data-wiping programs commonly disable recovery just before encrypting or destroying data, so the system cannot be restored.",
+   "group": "impact_restore",
+   "part": "turn off automatic recovery"
+  },
+  "impact_name": {
+   "tactic": "Impact",
+   "source_why": "A program named like ransomware or a data wiper may encrypt or destroy data so that the system cannot be restored.",
+   "why": "A program named like ransomware or a data wiper may encrypt or destroy data, so the system could not be restored."
+  },
+  "cred_regsave": {
+   "tactic": "Credential Access",
+   "source_why": "The SAM, SYSTEM and SECURITY hives hold password hashes and secrets that can be cracked or reused to log on to other machines.",
+   "group": "cred_store",
+   "part": "the SAM, SYSTEM and SECURITY hives"
+  },
+  "cred_dumptool": {
+   "tactic": "Credential Access",
+   "source_why": "Credential-dumping tools read password hashes and secrets from LSASS memory, which can be cracked or reused to log on to other machines.",
+   "why": "Credential-dumping tools read password hashes and secrets from LSASS memory; these could be cracked or reused to log on to other machines."
+  },
+  "cred_lsass": {
+   "tactic": "Credential Access",
+   "source_why": "LSASS memory holds password hashes and secrets that can be cracked or reused to log on to other machines.",
+   "group": "cred_store",
+   "part": "LSASS memory"
+  },
+  "lat_adminshare": {
+   "tactic": "Lateral Movement",
+   "source_why": "Administrative shares let a user with the right credentials copy files to, and run programs on, another machine; with stolen credentials they are a common way to spread between machines.",
+   "why": "Administrative shares let a user with the right credentials copy files to, and run programs on, another machine; with stolen credentials they could be used to spread between machines."
+  },
+  "pers_reg": {
+   "tactic": "Persistence",
+   "source_why": "A registry autostart entry makes a program start again automatically after a reboot or logon, so access survives a restart.",
+   "group": "pers_autostart",
+   "part": "a registry autostart entry"
+  },
+  "pers_schtasks": {
+   "tactic": "Persistence",
+   "source_why": "A scheduled task can make a program start again automatically after a reboot or logon, so access survives a restart.",
+   "group": "pers_autostart",
+   "part": "a scheduled task"
+  },
+  "pers_sc": {
+   "tactic": "Persistence",
+   "source_why": "A Windows service can make a program start again automatically after a reboot or logon, so access survives a restart.",
+   "group": "pers_autostart",
+   "part": "a Windows service"
+  },
+  "de_enc": {
+   "tactic": "Stealth",
+   "source_why": "Encoding a command's argument disguises what the command does.",
+   "group": "de_disguise",
+   "part": "encoding a command's argument"
+  },
+  "de_hidden": {
+   "tactic": "Stealth",
+   "source_why": "A hidden window or no-profile flag disguises what a command does.",
+   "group": "de_disguise",
+   "part": "a hidden window or no-profile flag"
+  },
+  "de_proxy": {
+   "tactic": "Stealth",
+   "source_why": "Trusted Windows programs can run code while looking legitimate.",
+   "why": "Trusted Windows programs can run code while looking legitimate."
+  },
+  "de_remthread": {
+   "tactic": "Stealth",
+   "source_why": "A thread created inside another process can hide code inside that process.",
+   "why": "A thread created inside another process can hide code inside that process."
+  },
+  "de_firewall": {
+   "tactic": "Defense Impairment",
+   "source_why": "Changing or disabling the firewall weakens the host's defences and can allow connections that would otherwise be blocked.",
+   "why": "Changing or disabling the firewall weakens the host's defences and can allow connections that would otherwise be blocked."
+  },
+  "pe_remthread": {
+   "tactic": "Privilege Escalation",
+   "source_why": "Code started inside another process runs with that process's rights; creating a remote thread is a common way to do this.",
+   "why": "Code started inside another process runs with that process's rights, so creating a remote thread could be used to gain them."
+  },
+  "c2_download": {
+   "tactic": "Command and Control",
+   "source_why": "After first access, further tools are often downloaded from the internet onto the host.",
+   "why": "Further tools could be downloaded from the internet onto the host, as often happens after first access."
+  },
+  "col_archive": {
+   "tactic": "Collection",
+   "source_why": "Collected files are often bundled into an archive before being taken off the network.",
+   "why": "Bundling collected files into an archive could prepare them to be taken off the network."
+  },
+  "exec_writable": {
+   "tactic": "Execution",
+   "source_why": "Unsigned programs in folders any user can write to are a common way to run unwanted code.",
+   "why": "Unsigned programs run from folders any user can write to may be unwanted code, as this is a common way to run it."
+  },
+  "exec_shellflag": {
+   "tactic": "Execution",
+   "source_why": "Shells driven with encoded, hidden or download options are a common way to run unwanted code.",
+   "why": "Shells driven with encoded, hidden or download options can run unwanted code, and this is a common way to do so."
+  },
+  "disc_tool": {
+   "tactic": "Discovery",
+   "source_why": "Before moving further, the user, the machine and the network are usually surveyed with system and network discovery tools.",
+   "why": "Discovery tools could be surveying the user, the machine and the network, which usually happens before moving further."
+  }
+ },
+ "tactics": {
+  "Impact": {
+   "source_why": "Ransomware and data-wiping programs commonly delete shadow copies and backups and disable recovery just before encrypting or destroying data, so the system cannot be restored.",
+   "why": "Deleting shadow copies or backups and turning off recovery are common steps just before ransomware or data-wiping programs encrypt or destroy data, so the system could not be restored."
+  },
+  "Credential Access": {
+   "source_why": "The SAM, SYSTEM and SECURITY hives and LSASS memory hold password hashes and secrets that can be cracked or reused to log on to other machines.",
+   "why": "The SAM, SYSTEM and SECURITY hives and LSASS memory hold password hashes and secrets that could be cracked or reused to log on to other machines."
+  },
+  "Lateral Movement": {
+   "source_why": "Administrative shares let a user with the right credentials copy files to, and run programs on, another machine; with stolen credentials they are a common way to spread between machines.",
+   "why": "Administrative shares let a user with the right credentials copy files to, and run programs on, another machine; with stolen credentials they could be used to spread between machines."
+  },
+  "Persistence": {
+   "source_why": "These make a program start again automatically after a reboot or logon, so access survives a restart.",
+   "why": "Autostart entries, scheduled tasks and services can make a program start again automatically after a reboot or logon, so access could survive a restart."
+  },
+  "Stealth": {
+   "source_why": "Encoding and hidden windows disguise what a command does, trusted Windows programs can run code while looking legitimate, and threads created in other processes can hide code inside them.",
+   "why": "Encoding, hidden windows, trusted Windows programs and threads created in other processes can disguise what a command does or hide code."
+  },
+  "Defense Impairment": {
+   "source_why": "Changing or disabling the firewall weakens the host's defences and can allow connections that would otherwise be blocked.",
+   "why": "Changing or disabling the firewall weakens the host's defences and can allow connections that would otherwise be blocked."
+  },
+  "Privilege Escalation": {
+   "source_why": "Code started inside another process runs with that process's rights; creating a remote thread is a common way to do this.",
+   "why": "Code started inside another process runs with that process's rights, so creating a remote thread could be used to gain them."
+  },
+  "Command and Control": {
+   "source_why": "After first access, further tools are often downloaded from the internet onto the host.",
+   "why": "Further tools could be downloaded from the internet onto the host, as often happens after first access."
+  },
+  "Collection": {
+   "source_why": "Collected files are often bundled into an archive before being taken off the network.",
+   "why": "Bundling collected files into an archive could prepare them to be taken off the network."
+  },
+  "Execution": {
+   "source_why": "Unsigned programs in folders any user can write to, and shells driven with encoded, hidden or download options, are common ways to run unwanted code.",
+   "why": "Unsigned programs in user-writable folders and shells with encoded, hidden or download options may run unwanted code; both are common ways to do so."
+  },
+  "Discovery": {
+   "source_why": "Before moving further, the user, the machine and the network are usually surveyed with these tools.",
+   "why": "Discovery tools could be surveying the user, the machine and the network, which usually happens before moving further."
+  }
+ }
+}

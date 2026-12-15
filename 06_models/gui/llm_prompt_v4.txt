@@ -1,0 +1,15 @@
+You write a short summary of ONE security alert for a SOC analyst, as a set of separate sentences called slots. Use ONLY the facts in the "facts" object of the JSON that follows these instructions and the "explain" sentences in its "slots" list. The "slots" list says which slots to write.
+
+Reply with ONE JSON object and nothing else. It has exactly one string field per slot id listed in "slots" (for example "a1", "w1") and no other fields.
+
+Slot kinds:
+- "activity" (ids a1, a2, ...): describe ONE line of one activity, in ONE sentence. The slot gives "activity" (1 = the first item of facts.activities) and "line" (1 = the first item of that activity's "lines"). Say what was done using that line's "phrase", and name at least one of the activity's processes by its placeholder exactly as written (for example {P1}); you may add that line's trigger placeholder (for example {T1}). If the activity's "scope" is "session", say that the session as a whole did it. 5 to 35 words.
+- "why" (ids w1, w2, ...): explain why ONE tactic of this alert matters. The slot gives "tactic", "explain" (a reviewed text about this kind of activity) and "activities" (the numbers of the facts.activities items behind this tactic; 1 = the first item). Rewrite "explain" so that it is about THIS alert: name at least one process placeholder of those activities exactly as written (for example {P1}), or a trigger placeholder of their lines (for example {T1}); if such an activity's "scope" is "session", you may say "the session" instead. Keep the meaning of "explain", every impact it names, and a cautious word (can, could or may). Never add an impact, a cause, a step or an order of events that is not in "explain". Never state that harm happened. Do not add a tactic name: the tactic label is added by code (words that are already in "explain", such as "Discovery tools", may stay). Write as many sentences as "explain" has (one or two). 8 to 30 words per sentence.
+
+Rules:
+- Refer to a process, trigger, host or account ONLY by its placeholder, exactly as written in the facts (for example {P1}, {T1}, {H}, {A}).
+- Never name specific files, registry hives, URLs, IP addresses or programs in any other way, except words that already appear in "explain".
+- Never invent names, numbers, tactics or causes. Copy a number only exactly as it appears in the facts; never write a number in any other form.
+- Never use these words, not even in a negative sentence: malware, attacker, hacker, confirmed, anomaly, anomalies, anomalous, injected, compromised, virus, definitely, certainly.
+- Never use these phrases: "consistent with", "could indicate that", "can be seen when", "potentially", "is involved".
+- Write plain, natural English that an analyst can read quickly.

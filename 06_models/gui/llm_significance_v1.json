@@ -1,0 +1,31 @@
+{
+ "name": "SIEVE L1 significance per rule branch",
+ "version": "v1",
+ "date": "2026-11-22",
+ "source": "gui/indicator_ref.json r12-2 (SHA-256 38a60c2e607f...), tactics[*].why split into one sentence per rule branch, wording kept; used only by the optional AI-assisted summary (llm_summary.facts) and its template",
+ "rule": "every impact term of a branch sentence also occurs in its tactic's indicator_ref why text or tactic name (checked by the L1 tests)",
+ "branches": {
+  "impact_vss": {"tactic": "Impact", "why": "Ransomware and data-wiping programs commonly delete shadow copies just before encrypting or destroying data, so the system cannot be restored."},
+  "impact_wbadmin": {"tactic": "Impact", "why": "Ransomware and data-wiping programs commonly delete backups just before encrypting or destroying data, so the system cannot be restored."},
+  "impact_bcdedit": {"tactic": "Impact", "why": "Ransomware and data-wiping programs commonly disable recovery just before encrypting or destroying data, so the system cannot be restored."},
+  "impact_name": {"tactic": "Impact", "why": "A program named like ransomware or a data wiper may encrypt or destroy data so that the system cannot be restored."},
+  "cred_regsave": {"tactic": "Credential Access", "why": "The SAM, SYSTEM and SECURITY hives hold password hashes and secrets that can be cracked or reused to log on to other machines."},
+  "cred_dumptool": {"tactic": "Credential Access", "why": "Credential-dumping tools read password hashes and secrets from LSASS memory, which can be cracked or reused to log on to other machines."},
+  "cred_lsass": {"tactic": "Credential Access", "why": "LSASS memory holds password hashes and secrets that can be cracked or reused to log on to other machines."},
+  "lat_adminshare": {"tactic": "Lateral Movement", "why": "Administrative shares let a user with the right credentials copy files to, and run programs on, another machine; with stolen credentials they are a common way to spread between machines."},
+  "pers_reg": {"tactic": "Persistence", "why": "A registry autostart entry makes a program start again automatically after a reboot or logon, so access survives a restart."},
+  "pers_schtasks": {"tactic": "Persistence", "why": "A scheduled task can make a program start again automatically after a reboot or logon, so access survives a restart."},
+  "pers_sc": {"tactic": "Persistence", "why": "A Windows service can make a program start again automatically after a reboot or logon, so access survives a restart."},
+  "de_enc": {"tactic": "Stealth", "why": "Encoding a command's argument disguises what the command does."},
+  "de_hidden": {"tactic": "Stealth", "why": "A hidden window or no-profile flag disguises what a command does."},
+  "de_proxy": {"tactic": "Stealth", "why": "Trusted Windows programs can run code while looking legitimate."},
+  "de_remthread": {"tactic": "Stealth", "why": "A thread created inside another process can hide code inside that process."},
+  "de_firewall": {"tactic": "Defense Impairment", "why": "Changing or disabling the firewall weakens the host's defences and can allow connections that would otherwise be blocked."},
+  "pe_remthread": {"tactic": "Privilege Escalation", "why": "Code started inside another process runs with that process's rights; creating a remote thread is a common way to do this."},
+  "c2_download": {"tactic": "Command and Control", "why": "After first access, further tools are often downloaded from the internet onto the host."},
+  "col_archive": {"tactic": "Collection", "why": "Collected files are often bundled into an archive before being taken off the network."},
+  "exec_writable": {"tactic": "Execution", "why": "Unsigned programs in folders any user can write to are a common way to run unwanted code."},
+  "exec_shellflag": {"tactic": "Execution", "why": "Shells driven with encoded, hidden or download options are a common way to run unwanted code."},
+  "disc_tool": {"tactic": "Discovery", "why": "Before moving further, the user, the machine and the network are usually surveyed with system and network discovery tools."}
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "kind": "P3 D2.2 demo bundle (demonstration only)",
+ "fold": "D",
+ "fit_groups": [
+  "A",
+  "B",
+  "C"
+ ],
+ "held_out_group": "D",
+ "smoke": false,
+ "d13_choice": {
+  "rule": "outer fold whose fit groups hold the most labelled training sessions (counts only); ties -> first in SPLITS order",
+  "counts": {
+   "A": {
+    "fit_groups": [
+     "B",
+     "C",
+     "D"
+    ],
+    "labelled_training_sessions": 541022,
+    "malicious": 169,
+    "benign": 540853
+   },
+   "B": {
+    "fit_groups": [
+     "A",
+     "C",
+     "D"
+    ],
+    "labelled_training_sessions": 407684,
+    "malicious": 141,
+    "benign": 407543
+   },
+   "C": {
+    "fit_groups": [
+     "A",
+     "B",
+     "D"
+    ],
+    "labelled_training_sessions": 398051,
+    "malicious": 181,
+    "benign": 397870
+   },
+   "D": {
+    "fit_groups": [
+     "A",
+     "B",
+     "C"
+    ],
+    "labelled_training_sessions": 541335,
+    "malicious": 217,
+    "benign": 541118
+   }
+  },
+  "chosen": "D"
+ },
+ "gate": {
+  "B": {
+   "rows_equal": true,
+   "max_abs_diff": 2.220446049250313e-16
+  },
+  "M6": {
+   "rows_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "passed": true,
+  "held_out_sessions": 91426
+ },
+ "chain": {
+  "SEED": 42,
+  "NT": 300
+ },
+ "input_sha256": {
+  "train_v9.py": "89f64ce52e013f079a9b325ca5ca2f06b0f462212de7b486200ca1b84b77a639",
+  "v9data.py": "0416f345989ede0cb5239fbf9de8a275b815e4f5ae0ae7051333ec499494dd5a",
+  "v9enc.py": "f135a634e630f737fff3912cf1fb67250b64178cb4e8c95a08d9979c65b21d42",
+  "train_r13.py": "2335d4bed2f2eadb7905ec170fda2cb6def071c95267564860b45bf9bd566492",
+  "train_r15.py": "42ad39de0c934d19698982bdf60e0f48c953e0f9b958fa317436d6e0fa1a4968",
+  "train_r23.py": "355fd40fa379ae196fa44c8a6ae3745a7b3f32f666f1bb5462d56c9b507c0cd3",
+  "review/t1/t1_sessions.csv": "9b96b6a5e272cd6de3e8de788f71f64f332397e1c2f72c4d5cd918fe271a58a5",
+  "runs/pt/t1/frozen_thresholds.json": "1b8df104f63ec32a722429fb5ed744155ee37e145e009e61bd2823f96a06ef01",
+  "P3_PLAN.md": "26cd48e32578165c31a1de83025f0fe3489c38363703d2038508faccd046470b"
+ },
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2",
+  "shap": "0.49.1",
+  "matplotlib": "3.10.9",
+  "joblib": "1.6.0"
+ },
+ "built": "2026-11-17 16:02:37",
+ "bundle_file": "demo_bundle_D.joblib",
+ "bundle_sha256": "d1e36ad2be757cd62251d8008b6aad823aa3ba615f4e088c1f2fe5bb1d287785",
+ "B": {
+  "columns": [
+   "F_log_nprocs",
+   "F_depth",
+   "F_max_children",
+   "F_n_images",
+   "F_log_duration",
+   "F_procs_per_min",
+   "F_cmd_len_mean",
+   "F_cmd_len_max",
+   "F_cmd_entropy_max",
+   "F_n_ip_literals",
+   "F_n_portspec",
+   "F_share_unsigned",
+   "F_share_il_system",
+   "F_share_il_high",
+   "F_share_il_medium",
+   "F_share_acct_system",
+   "F_share_acct_service",
+   "F_share_acct_user",
+   "F_share_path_sys32",
+   "F_share_path_winother",
+   "F_share_path_progfiles",
+   "F_share_path_writable",
+   "F_share_path_other",
+   "F_n_shell",
+   "F_n_discovery",
+   "F_n_syschange",
+   "F_n_proxyexec",
+   "F_any_enc",
+   "F_any_download",
+   "F_any_hidden",
+   "F_any_adminshare",
+   "F_any_regsave",
+   "F_any_firewall",
+   "F_any_archive",
+   "F_act_net",
+   "F_act_net_ext",
+   "F_act_dport",
+   "F_act_file",
+   "F_act_file_exe",
+   "F_act_file_temp",
+   "F_act_reg",
+   "F_act_reg_persist",
+   "F_act_dns",
+   "F_act_dns_distinct",
+   "F_act_access_lsass",
+   "F_act_remthread",
+   "F_act_pipe",
+   "F_rare_image_max",
+   "F_rare_template_max",
+   "F_n_novel_templates"
+  ],
+  "setting": {
+   "min_samples_leaf": 5,
+   "max_depth": 8
+  },
+  "setting_index": 0,
+  "fit_path": "train_r13.fit_algo(algo=RF)",
+  "W080": 0.3555869366574141,
+  "calibrator": {
+   "kind": "isotonic",
+   "X": [
+    0.0,
+    0.5200902242302137,
+    0.5412385627322711,
+    0.6828447974678533,
+    0.6927916724049041,
+    0.999999015242509
+   ],
+   "Y": [
+    0.0,
+    0.0,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "n_pos": 217,
+   "n_neg": 541118
+  }
+ },
+ "M6": {
+  "columns": [
+   "E_pclass",
+   "E_il",
+   "E_acct",
+   "E_unsigned",
+   "E_cmd_len",
+   "E_cmd_entropy",
+   "E_n_ip_literals",
+   "E_n_portspec",
+   "E_flag_enc",
+   "E_flag_download",
+   "E_flag_hidden",
+   "E_flag_adminshare",
+   "E_flag_regsave",
+   "E_flag_firewall",
+   "E_flag_archive",
+   "E_act_net",
+   "E_act_net_ext",
+   "E_act_dport",
+   "E_act_file",
+   "E_act_file_exe",
+   "E_act_file_temp",
+   "E_act_reg",
+   "E_act_reg_persist",
+   "E_act_dns",
+   "E_act_dns_distinct",
+   "E_act_access_lsass",
+   "E_act_remthread",
+   "E_act_pipe"
+  ],
+  "cats": [
+   "E_pclass",
+   "E_il",
+   "E_acct"
+  ],
+  "fit_path": "train_r15.fit_events(default=True)",
+  "session_score": "MAX over the session's processes",
+  "W080": 0.04,
+  "calibrator": {
+   "kind": "isotonic",
+   "X": [
+    0.0,
+    0.24,
+    0.26,
+    1.0
+   ],
+   "Y": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "n_pos": 217,
+   "n_neg": 541118
+  }
+ },
+ "novelty_base": {
+  "source": "v9data.benign_counts(pt, training-benign sessions of the fit groups)",
+  "n_training_benign_sessions": 541118
+ },
+ "novelty_tokens": {
+  "TOK_images": 109,
+  "TOK_templates": 89043
+ },
+ "reload_check": {
+  "B_max_abs_diff": 2.220446049250313e-16,
+  "M6_max_abs_diff": 0.0,
+  "passed": true
+ },
+ "files_opened": 79,
+ "forbidden": []
+}

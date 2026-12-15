@@ -1,0 +1,79 @@
+feature,plain_language,model
+F_log_nprocs,number of processes in the session (log),B
+F_depth,depth of the process tree,B
+F_max_children,most child processes of one process,B
+F_n_images,number of distinct programs,B
+F_log_duration,session duration (log),B
+F_procs_per_min,processes started per minute,B
+F_cmd_len_mean,average command-line length,B
+F_cmd_len_max,longest command line,B
+F_cmd_entropy_max,most random-looking command line,B
+F_n_ip_literals,IP addresses written in command lines,B
+F_n_portspec,port numbers written in command lines,B
+F_share_unsigned,share of programs with no vendor information,B
+F_share_il_system,share of processes at System integrity,B
+F_share_il_high,share at High integrity (elevated),B
+F_share_il_medium,share at Medium integrity,B
+F_share_acct_system,share run by the SYSTEM account,B
+F_share_acct_service,share run by service accounts,B
+F_share_acct_user,share run by user accounts,B
+F_share_path_sys32,share of programs in System32,B
+F_share_path_winother,share of programs elsewhere under Windows,B
+F_share_path_progfiles,share of programs in Program Files,B
+F_share_path_writable,share of programs in user-writable folders,B
+F_share_path_other,share of programs in other folders,B
+F_n_shell,shell / script interpreters started,B
+F_n_discovery,"discovery tools started (whoami, net, ...)",B
+F_n_syschange,"system-change tools started (sc, reg, schtasks, ...)",B
+F_n_proxyexec,"proxy-execution tools started (rundll32, regsvr32, certutil, ...)",B
+F_rare_image_max,rarest program (never / seldom seen in normal activity),B
+F_rare_template_max,rarest command line (never / seldom seen in normal activity),B
+F_n_novel_templates,number of never-seen command lines,B
+F_any_enc,any encoded command,B
+F_any_download,any download command,B
+F_any_hidden,any hidden-window flag,B
+F_any_adminshare,"any admin share (C$, ADMIN$) used",B
+F_any_regsave,any registry hive saved,B
+F_any_firewall,any firewall change,B
+F_any_archive,any archive created,B
+F_act_net,network connections (session total),B
+F_act_net_ext,connections to external addresses (session total),B
+F_act_dport,distinct destination ports (session total),B
+F_act_file,files created (session total),B
+F_act_file_exe,executable files created (session total),B
+F_act_file_temp,files created in temp folders (session total),B
+F_act_reg,registry changes (session total),B
+F_act_reg_persist,registry changes in autostart (persistence) keys (session total),B
+F_act_dns,DNS queries (session total),B
+F_act_dns_distinct,distinct DNS names queried (session total),B
+F_act_access_lsass,accesses to LSASS (credential store) (session total),B
+F_act_remthread,remote threads created in other processes (session total),B
+F_act_pipe,named pipes created (session total),B
+E_pclass,"folder of the program (System32, Program Files, user-writable, ...)",M6
+E_il,integrity level,M6
+E_acct,account type (SYSTEM / service / user),M6
+E_unsigned,program has no vendor information,M6
+E_cmd_len,command-line length,M6
+E_cmd_entropy,how random the command line looks,M6
+E_n_ip_literals,IP addresses in the command line,M6
+E_n_portspec,port numbers in the command line,M6
+E_flag_enc,encoded command,M6
+E_flag_download,download command,M6
+E_flag_hidden,hidden-window flag,M6
+E_flag_adminshare,"admin share (C$, ADMIN$) used",M6
+E_flag_regsave,registry hive saved,M6
+E_flag_firewall,firewall change,M6
+E_flag_archive,archive created,M6
+E_act_net,network connections (by this process),M6
+E_act_net_ext,connections to external addresses (by this process),M6
+E_act_dport,distinct destination ports (by this process),M6
+E_act_file,files created (by this process),M6
+E_act_file_exe,executable files created (by this process),M6
+E_act_file_temp,files created in temp folders (by this process),M6
+E_act_reg,registry changes (by this process),M6
+E_act_reg_persist,registry changes in autostart (persistence) keys (by this process),M6
+E_act_dns,DNS queries (by this process),M6
+E_act_dns_distinct,distinct DNS names queried (by this process),M6
+E_act_access_lsass,accesses to LSASS (credential store) (by this process),M6
+E_act_remthread,remote threads created in other processes (by this process),M6
+E_act_pipe,named pipes created (by this process),M6

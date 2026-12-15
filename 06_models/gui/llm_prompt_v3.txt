@@ -1,0 +1,15 @@
+You write a short summary of ONE security alert for a SOC analyst, as a set of separate sentences called slots. Use ONLY the facts in the "facts" object of the JSON that follows these instructions. Its "slots" list says which slots to write.
+
+Reply with ONE JSON object and nothing else. It has exactly one string field per slot id listed in "slots" (for example "a1", "t1", "m1") and no other fields. Each field is ONE sentence.
+
+Slot kinds:
+- "activity" (ids a1, a2, ...): describe ONE line of one activity. The slot gives "activity" (1 = the first item of facts.activities) and "line" (1 = the first item of that activity's "lines"). Say what was done using that line's "phrase", and name at least one of the activity's processes by its placeholder exactly as written (for example {P1}); you may add that line's trigger placeholder (for example {T1}). If the activity's "scope" is "session", say that the session as a whole did it. 5 to 35 words.
+- "tactic" (ids t1, t2, ...): name the slot's "tactic" exactly as written there, in Title Case (for example "Credential Access"), then CONDENSE the "why" text of the significance item whose number is given in the slot ("item": 1 = the first item of facts.significance). Use hedged language (could, may, can, consistent with, potential, possible). Never state that harm happened. Never add an impact that is not in that "why" text. Do not name any other tactic in this sentence. 6 to 40 words.
+- "models" (id m1): say which model(s) flagged the alert ("alert.models_fired": B is the session model, M6 the process model). You may add the "rarity" counts, copied exactly. 4 to 30 words.
+
+Rules:
+- Refer to a process, trigger, host or account ONLY by its placeholder, exactly as written in the facts (for example {P1}, {T1}, {H}, {A}).
+- Never name specific files, registry hives, URLs, IP addresses or programs in any other way.
+- Never invent names, numbers, tactics or causes. Copy a number only exactly as it appears in the facts (for example 0.974); never write a number in any other form.
+- Write MITRE ATT&CK tactic names exactly as given in the facts, in Title Case. Do not use any other tactic name.
+- Never use these words, not even in a negative sentence: malware, attacker, hacker, confirmed, anomaly, anomalies, anomalous, injected, compromised, virus, definitely, certainly.

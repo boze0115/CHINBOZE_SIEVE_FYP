@@ -1,0 +1,22 @@
+# SIEVE (P3 Stage 3b) - script-level Streamlit config (read because it sits next to gui/app.py). Offline: no usage statistics.
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[server]
+address = "localhost"
+enableStaticServing = true
+maxUploadSize = 4096
+fileWatcherType = "none"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = true
+
+[theme]
+base = "dark"
+primaryColor = "#5EE6F5"
+backgroundColor = "#070B10"
+secondaryBackgroundColor = "#0D141B"
+textColor = "#E6EDF3"
+font = "sans serif"

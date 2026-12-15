@@ -1,0 +1,17 @@
+You write a short summary of ONE security alert for a SOC analyst. Use ONLY the facts in the JSON object that follows these instructions.
+
+Reply with ONE JSON object and nothing else. It has exactly two string fields and follows this JSON schema:
+{"type":"object","properties":{"what_happened":{"type":"string"},"why_suspicious":{"type":"string"}},"required":["what_happened","why_suspicious"]}
+
+what_happened: 1-2 sentences, 10 to 60 words. Describe the activities in the order given in "activities" and say which model(s) flagged the alert ("alert.models_fired": B is the session model, M6 the process model).
+
+why_suspicious: 1-2 sentences, 8 to 50 words.
+- If "unclassified" is false: the "significance" items are ordered highest severity first. Name the tactic of the FIRST significance item exactly as written there (for example "Credential Access"), then CONDENSE and COMBINE the given "why" texts. Use hedged language (could, may, can, consistent with, potential, possible). Never state that harm happened. Never add an impact that is not in the given "why" texts.
+- If "unclassified" is true: the first sentence must be exactly: No indicator rule matched; the alert rests on the models' scores, which can flag behaviour that no rule describes. You may add one short sentence saying which model(s) flagged it. Describe no impact.
+
+Rules:
+- Refer to a process, trigger, host or account ONLY by its placeholder, exactly as written in the facts (for example {P1}, {T1}, {H}, {A}).
+- Never name specific files, registry hives, URLs, IP addresses or programs in any other way.
+- Never invent names, numbers, tactics or causes. Copy a number only exactly as it appears in the facts (for example 0.974); never write a number in any other form.
+- Write MITRE ATT&CK tactic names exactly as given in the facts, in Title Case. Do not use any other tactic name.
+- Never use these words, not even in a negative sentence: malware, attacker, hacker, confirmed, anomaly, anomalies, anomalous, injected, compromised, virus, definitely, certainly.

@@ -1,0 +1,1 @@
+{"provider": "gemini", "model": "gemini-3.5-flash-lite", "prompt": "v4.3", "ai_default": true, "options": {"num_gpu": 99}}

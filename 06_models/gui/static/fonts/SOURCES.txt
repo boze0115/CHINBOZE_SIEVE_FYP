@@ -1,0 +1,5 @@
+SIEVE GUI fonts (D2c.1) - SIL Open Font License 1.1 (licence texts: OFL-*.txt). Downloaded once from the npm registry (Fontsource variable builds):
+  https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz  sha256 d26710dd38e7217484a1d47ee76c024977ec550548876f26d06ed1844af09a14
+  https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.0.tgz  sha256 47d1b51d64ed541b7e74f38e9e682a8ff1bbfd1b68bfd7fff74ac9175058e73c
+  https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.0.tgz  sha256 996fe6368a480c9ce15d4de22a2682b7c40b403718fee2b15e7272f244fd993f
+Files used: package/files/<font>-latin-wght-normal.woff2 and <font>-latin-ext-wght-normal.woff2, package/LICENSE. Served locally by Streamlit static serving (/app/static/fonts/...); no network at run time.

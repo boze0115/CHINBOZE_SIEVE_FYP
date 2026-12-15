@@ -1,0 +1,130 @@
+{
+ "kind": "P3 Stage 3b-r1 telemetry reference (D1.2a): AInception benign WORKSTATION profile",
+ "scope": "workstation hosts hq01-hq20, benign days, all 8 variants; one profile per (variant, host)",
+ "percentiles": "5th-95th percentile over the per-(variant, host) profiles, numpy.percentile (linear); a profile without an event ID counts as share 0",
+ "sysmon_profiles": 160,
+ "sysmon_total": 2209413,
+ "sysmon": [
+  {
+   "eid": 22,
+   "count": 1220608,
+   "share": 0.5524580510751046,
+   "p05": 0.445415133176077,
+   "p95": 0.6478533210721987
+  },
+  {
+   "eid": 1,
+   "count": 936570,
+   "share": 0.4238999227396598,
+   "p05": 0.3383786008799205,
+   "p95": 0.5267835215190629
+  },
+  {
+   "eid": 11,
+   "count": 29756,
+   "share": 0.013467830595728368,
+   "p05": 0.006324058268695196,
+   "p95": 0.02774754683722058
+  },
+  {
+   "eid": 13,
+   "count": 12767,
+   "share": 0.005778457898093294,
+   "p05": 0.001988603034323505,
+   "p95": 0.01355127483850004
+  },
+  {
+   "eid": 15,
+   "count": 7498,
+   "share": 0.0033936615743638695,
+   "p05": 0.001332932451393065,
+   "p95": 0.00525320380923449
+  },
+  {
+   "eid": 3,
+   "count": 1410,
+   "share": 0.0006381785569289218,
+   "p05": 0.0,
+   "p95": 0.0010089936333398026
+  },
+  {
+   "eid": 12,
+   "count": 776,
+   "share": 0.00035122451076371867,
+   "p05": 0.0,
+   "p95": 0.0008834908252027305
+  },
+  {
+   "eid": 5,
+   "count": 28,
+   "share": 1.2673049357453766e-05,
+   "p05": 0.0,
+   "p95": 0.0
+  }
+ ],
+ "activity_profiles": 160,
+ "process_rows": 936570,
+ "activity": [
+  {
+   "kind": "dns",
+   "column": "n_dns",
+   "rows_with": 172707,
+   "share": 0.18440372849867068,
+   "p05": 0.14677913166905235,
+   "p95": 0.21530470037741517
+  },
+  {
+   "kind": "file",
+   "column": "n_file",
+   "rows_with": 7094,
+   "share": 0.007574447184940794,
+   "p05": 0.0050477236321054275,
+   "p95": 0.010196624513386524
+  },
+  {
+   "kind": "registry",
+   "column": "n_reg",
+   "rows_with": 1696,
+   "share": 0.0018108630428051295,
+   "p05": 0.0002774503845438088,
+   "p95": 0.0031318442323223826
+  },
+  {
+   "kind": "network",
+   "column": "n_net",
+   "rows_with": 867,
+   "share": 0.0009257183125660655,
+   "p05": 0.0001219035202853877,
+   "p95": 0.0010446442432569779
+  }
+ ],
+ "security_4688_process_rows": 2095510,
+ "security_4688_rows_with_command_line": 0,
+ "script_sha256": "eaff7a3bdcb14143012947c49f82aa907fcbd9e3a4541fd1bcade34789b8e2d2",
+ "inputs_sha256": {
+  "03_tables/v2/benign/meta.json": "3eca4abc432fcfd2321d5c0454915176129f86cd3be105971d9062aa114a36bc",
+  "03_tables/v2/benign/proc.csv.gz": "510ce079e23cc823dde2ecf7382b813a309bab48bd229dd04c3cd80160399a98",
+  "03_tables/v2/benign/act.csv.gz": "44113d8b4a5e19525d67307ba62221e1ab44a09641580800fa7cef3eafd5df0c",
+  "03_tables/v4/benign/meta.json": "6f8fcb56e66bb5ae23048c093e7088a5d0332cbd95ecb5524dde7218210b5a4e",
+  "03_tables/v4/benign/proc.csv.gz": "642fa406bbf095adce16791cb08804b7989b29f2daac8f987a73a15724b0b0ef",
+  "03_tables/v4/benign/act.csv.gz": "f0acc6deb8aff46d9613083e1628172f193f5101902d7913cac8ebc8b57adb0c",
+  "03_tables/v5/benign/meta.json": "8db7ee61a5652fc5f811d3f96698ce896724c342c1ea1d97f4d6330d14b173e2",
+  "03_tables/v5/benign/proc.csv.gz": "85a3a67ed813bce04eb38b65d50a6525af6a3fa7d7e46cae4e53796e6a28e58c",
+  "03_tables/v5/benign/act.csv.gz": "0f1836e6470e5dd69d1ed1ff7ed7275dff5319799c2cee53f4174f25fc84ec76",
+  "03_tables/v6/benign/meta.json": "ca26505cc646a929f38b5d18a3f9a0f7328b0d97a2ddff2b703518f27ecb1117",
+  "03_tables/v6/benign/proc.csv.gz": "2ba4c9d5ef67b7b395d4345a5ae07167bc8642d01e3dfbf4f6134a8926937b29",
+  "03_tables/v6/benign/act.csv.gz": "243a608159f0cd230892ff2b64ee4d587d8c3b2f338894b4e4024de6342c257f",
+  "03_tables/v7/benign/meta.json": "90678c3a4612d8656ad9ac618e8976a0f9da2fcad4ccbb80222765ac018a694b",
+  "03_tables/v7/benign/proc.csv.gz": "f5f89bc2fa8aa43d184d88eb5c2d5faec1d3118635462b8a9e9f4647f584d84e",
+  "03_tables/v7/benign/act.csv.gz": "5b6aac3f5949f4f8dcff37736f151efd37a05e8b114de427cd04361e9565ed16",
+  "03_tables/v8/benign/meta.json": "27d77955a7fb66ca6f5c32546dee02c2f9451edcd89bbd3b2ab8139cc2f0a0c5",
+  "03_tables/v8/benign/proc.csv.gz": "8b044535c2d7c3a01de23f917f72802bd07b322479634bc1d8abaa360555f028",
+  "03_tables/v8/benign/act.csv.gz": "f1ff39804e6d21f09b2e47eeb976e84bed4b5d8c0e5fed6b4f92b4d3994e3b2c",
+  "03_tables/v9/benign/meta.json": "ebc0de452d4e3b6fc65391d315b8b1a9824d8899796cd8f05e63b4437c3225e1",
+  "03_tables/v9/benign/proc.csv.gz": "7c5bfac7506b090490ec2250b465263b18932e48a507e1f02a2265a3be3ceeb4",
+  "03_tables/v9/benign/act.csv.gz": "dec3a2e2d131d8e48c6d2adb97b2dd4610fbf99d260058be309972e268f52056",
+  "03_tables/v10/benign/meta.json": "5ed7032f30ae80bbfee7aff5ab0b6180ea1b3f6d0eb6767f5ce982d2f00f4602",
+  "03_tables/v10/benign/proc.csv.gz": "e905c92d2496fb738a16fbc1e735cac19539531dcd904f0f5187cb50b17d0e75",
+  "03_tables/v10/benign/act.csv.gz": "3f50a279cbcd3d2fe183bb9fad204c148e609e24755e28fa2801ac7c1c2d2c56"
+ }
+}

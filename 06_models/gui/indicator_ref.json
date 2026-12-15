@@ -1,0 +1,287 @@
+{
+  "name": "SIEVE indicator reference",
+  "version": "r12-2",
+  "date": "2026-11-22",
+  "attack_version": "MITRE ATT&CK Enterprise v20.1 (released 13 Oct 2026)",
+  "attack_version_note": "Verified on 22 Nov 2026 against attack.mitre.org (content v20.1). Since v19 (28 Apr 2026) Defense Evasion no longer exists: it was split into Stealth (TA0005) and Defense Impairment (TA0112), and T1562.004 was revoked by T1686 Disable or Modify System Firewall (Windows host firewall: T1686.003). The frozen indicator rules in gui/explain.py still emit the internal label \"Defense Evasion\"; indicator_map translates it per rule branch.",
+  "about": "Static reference text for the D2.9 indicator rules (gui/explain.py tactics()). Written from the rule code and MITRE ATT&CK, reviewed and frozen. Displayed by ATT&CK tactic; never generated at run time; never used by any model code.",
+  "source": "MITRE ATT&CK Enterprise v20.1 (attack.mitre.org); rule definitions in gui/explain.py, gui/importer.py and 05_features/features_v9.py",
+  "indicator_map": {
+    "_note": "internal indicator label (explain.tactics) -> ATT&CK v20.1 tactic, per matched rule branch; labels not listed map to themselves",
+    "Defense Evasion": {
+      "de_enc": "Stealth",
+      "de_hidden": "Stealth",
+      "de_proxy": "Stealth",
+      "de_remthread": "Stealth",
+      "de_firewall": "Defense Impairment",
+      "_unattributed": "Stealth / Defense Impairment"
+    }
+  },
+  "display_severity": {
+    "_note": "both successor tactics take the severity explain.SEVERITY gives 'Defense Evasion' (High), so severity and priority are unchanged",
+    "Stealth": "High",
+    "Defense Impairment": "High"
+  },
+  "tactic_ids": {
+    "Reconnaissance": "TA0043",
+    "Resource Development": "TA0042",
+    "Initial Access": "TA0001",
+    "Execution": "TA0002",
+    "Persistence": "TA0003",
+    "Privilege Escalation": "TA0004",
+    "Stealth": "TA0005",
+    "Defense Impairment": "TA0112",
+    "Credential Access": "TA0006",
+    "Discovery": "TA0007",
+    "Lateral Movement": "TA0008",
+    "Collection": "TA0009",
+    "Command and Control": "TA0011",
+    "Exfiltration": "TA0010",
+    "Impact": "TA0040"
+  },
+  "tactics": {
+    "Impact": {
+      "id": "TA0040",
+      "detects": "A command that deletes Volume Shadow Copies (vssadmin ... delete shadows), deletes Windows backups (wbadmin ... delete) or turns off Windows automatic recovery (bcdedit ... recoveryenabled no); or a program whose name contains \"ransom\" or \"wiper\".",
+      "why": "Ransomware and data-wiping programs commonly delete shadow copies and backups and disable recovery just before encrypting or destroying data, so the system cannot be restored.",
+      "techniques": [
+        "T1490 Inhibit System Recovery",
+        "T1486 Data Encrypted for Impact / T1485 Data Destruction (program-name check only; possible, not proven)"
+      ],
+      "benign": "Backup or storage-management software and administrators sometimes delete old shadow copies or change boot-recovery settings. Uncommon on ordinary workstations.",
+      "triage": [
+        "Ask the host owner or IT whether a backup, imaging or maintenance task was planned at this time.",
+        "Check the account: does it normally run administrator tools on this host?",
+        "Open the Host Timeline for related alerts before this one (credential access, discovery, persistence).",
+        "Check the host for mass file changes or unfamiliar files with ransom-note names.",
+        "If not explained by approved work: escalate and isolate the host from the network."
+      ],
+      "activities": {
+        "impact_vss": "deletes Volume Shadow Copies",
+        "impact_wbadmin": "deletes Windows backups",
+        "impact_bcdedit": "turns off Windows automatic recovery",
+        "impact_name": "runs a program whose name contains \"ransom\" or \"wiper\""
+      }
+    },
+    "Credential Access": {
+      "id": "TA0006",
+      "detects": "A command that saves a registry hive to a file (reg save ...), a known credential-dumping tool or LSASS dump command (mimikatz, procdump with lsass, comsvcs MiniDump), or a process opening the memory of LSASS.",
+      "why": "The SAM, SYSTEM and SECURITY hives and LSASS memory hold password hashes and secrets that can be cracked or reused to log on to other machines.",
+      "techniques": [
+        "T1003.002 OS Credential Dumping: Security Account Manager",
+        "T1003.004 OS Credential Dumping: LSA Secrets",
+        "T1003.001 OS Credential Dumping: LSASS Memory"
+      ],
+      "benign": "Backup or forensic tools may save registry hives; administrators may dump a crashed process for troubleshooting. Saving the SAM or SECURITY hive on a workstation is rarely legitimate.",
+      "triage": [
+        "Read the command line: which hive or process was dumped, and where was the output file written?",
+        "Check the Host Timeline: was the output file copied off the host or deleted afterwards?",
+        "If not explained: treat local account passwords on this host as exposed - reset them and check for logons with them on other hosts.",
+        "Escalate."
+      ],
+      "activities": {
+        "cred_regsave": "saves a registry hive to a file",
+        "cred_dumptool": "runs a known credential-dumping tool or LSASS dump command",
+        "cred_lsass": "opens the memory of the LSASS process"
+      }
+    },
+    "Lateral Movement": {
+      "id": "TA0008",
+      "detects": "A command that references a remote administrative share (\\\\host\\ADMIN$ or \\\\host\\C$).",
+      "why": "Administrative shares let a user with the right credentials copy files to, and run programs on, another machine; with stolen credentials they are a common way to spread between machines.",
+      "techniques": [
+        "T1021.002 Remote Services: SMB/Windows Admin Shares",
+        "T1570 Lateral Tool Transfer (if files are copied through the share; possible)"
+      ],
+      "benign": "IT administrators and software-deployment tools use administrative shares routinely.",
+      "triage": [
+        "Identify the target host named in the command line.",
+        "Check whether this account normally administers that host.",
+        "Check the target host for alerts at the same time.",
+        "If unexpected: escalate and review the target host as well."
+      ],
+      "activities": {
+        "lat_adminshare": "references a remote administrative share (ADMIN$ or C$)"
+      }
+    },
+    "Persistence": {
+      "id": "TA0003",
+      "detects": "A registry write (Sysmon events 12-14) under a Run / RunOnce key, a service key (\\Services\\), Winlogon or Image File Execution Options; a scheduled task being created (schtasks /create); or a Windows service being created (sc create).",
+      "why": "These make a program start again automatically after a reboot or logon, so access survives a restart.",
+      "techniques": [
+        "T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+        "T1547.004 Boot or Logon Autostart Execution: Winlogon Helper DLL",
+        "T1546.012 Event Triggered Execution: Image File Execution Options Injection",
+        "T1053.005 Scheduled Task/Job: Scheduled Task",
+        "T1543.003 Create or Modify System Process: Windows Service"
+      ],
+      "benign": "Software installers and updaters routinely create scheduled tasks, services and Run-key entries; Windows itself writes service keys during updates, and the key-name match also catches Explorer's RunMRU history.",
+      "triage": [
+        "Find what the task, service or Run key will start, and whether that program lives in a user-writable folder (Downloads, AppData, Temp).",
+        "Check whether software was being installed or updated at this time.",
+        "If the program is unknown: collect it for analysis and remove the entry.",
+        "Escalate if not explained."
+      ],
+      "activities": {
+        "pers_reg": "writes to a registry location that starts programs automatically (Run, services, Winlogon or IFEO)",
+        "pers_schtasks": "creates a scheduled task",
+        "pers_sc": "creates a Windows service"
+      }
+    },
+    "Stealth": {
+      "id": "TA0005",
+      "detects": "A command with an encoded (Base64) argument or a hidden-window / no-profile flag (-w hidden, -nop); a built-in Windows program (rundll32, regsvr32, certutil, bitsadmin, msiexec, installutil, regasm) used with a URL/IP, a user-writable path or a script file; or a thread created inside another process.",
+      "why": "Encoding and hidden windows disguise what a command does, trusted Windows programs can run code while looking legitimate, and threads created in other processes can hide code inside them.",
+      "techniques": [
+        "T1027 Obfuscated Files or Information",
+        "T1564.003 Hide Artifacts: Hidden Window",
+        "T1218 System Binary Proxy Execution (.011 Rundll32, .010 Regsvr32, .007 Msiexec, .004 InstallUtil, .009 Regsvcs/Regasm)",
+        "T1197 BITS Jobs (bitsadmin)",
+        "T1140 Deobfuscate/Decode Files or Information (certutil; a certutil download is also T1105 Ingress Tool Transfer, Command and Control)",
+        "T1055 Process Injection (remote thread; possible, not proven; also Privilege Escalation)"
+      ],
+      "benign": "Some management and deployment scripts use encoded or -nop PowerShell; installers use msiexec and rundll32; security and accessibility software create threads in other processes.",
+      "triage": [
+        "For an encoded command: decode it (Base64; PowerShell uses UTF-16LE) and read what it does.",
+        "Check the parent process: was it started by a user, a script or an Office document?",
+        "For a proxy-execution program: check the URL, IP or file it points to.",
+        "For a remote thread: identify the target process (Sysmon event 8) and whether the source is a known security or system tool.",
+        "Escalate if not explained."
+      ],
+      "activities": {
+        "de_enc": "runs a command with an encoded (Base64) argument",
+        "de_hidden": "uses a hidden-window or no-profile flag (-w hidden / -nop)",
+        "de_proxy": "uses a built-in Windows program with a URL/IP, a user-writable path or a script file",
+        "de_remthread": "creates a thread inside another process"
+      }
+    },
+    "Defense Impairment": {
+      "id": "TA0112",
+      "detects": "A command that changes Windows Firewall settings (advfirewall, firewall set).",
+      "why": "Changing or disabling the firewall weakens the host's defences and can allow connections that would otherwise be blocked.",
+      "techniques": [
+        "T1686.003 Disable or Modify System Firewall: Windows Host Firewall (was T1562.004 before ATT&CK v19)"
+      ],
+      "benign": "IT tools, installers and administrators add or change firewall rules routinely.",
+      "triage": [
+        "Check which firewall rule was added, changed or disabled.",
+        "Check whether an IT change or software installation was planned at this time.",
+        "Escalate if a rule was disabled or opened unexpectedly."
+      ],
+      "activities": {
+        "de_firewall": "changes Windows Firewall settings"
+      }
+    },
+    "Privilege Escalation": {
+      "id": "TA0004",
+      "detects": "A thread created inside another process (Sysmon remote-thread event).",
+      "why": "Code started inside another process runs with that process's rights; creating a remote thread is a common way to do this.",
+      "techniques": [
+        "T1055 Process Injection (possible; a remote thread alone does not prove it; also Stealth)"
+      ],
+      "benign": "Debuggers, security products, accessibility tools and some Windows components create threads in other processes.",
+      "triage": [
+        "Identify the target process (Sysmon event 8 on the host).",
+        "Check whether the source program is a known security or system tool.",
+        "Escalate if the source program is unknown or runs from a user-writable folder."
+      ],
+      "activities": {
+        "pe_remthread": "creates a thread inside another process"
+      }
+    },
+    "Command and Control": {
+      "id": "TA0011",
+      "detects": "A command line containing a web address (http:// or https://) or a download command (Invoke-WebRequest, DownloadString, DownloadFile, wget, curl).",
+      "why": "After first access, further tools are often downloaded from the internet onto the host.",
+      "techniques": [
+        "T1105 Ingress Tool Transfer"
+      ],
+      "benign": "Very common: updaters, browsers opened with a link, and scripts that call curl or Invoke-WebRequest. Expect false alarms from this indicator.",
+      "triage": [
+        "Read the URL or domain in the command line and check its reputation.",
+        "Check what file was written after the download and whether it was run (process tree, Host Timeline).",
+        "Escalate if the destination is unknown or the downloaded file was executed."
+      ],
+      "activities": {
+        "c2_download": "has a web address or download command in its command line"
+      }
+    },
+    "Collection": {
+      "id": "TA0009",
+      "detects": "A command that creates an archive (Compress-Archive, 7z/7za/rar a, tar -c).",
+      "why": "Collected files are often bundled into an archive before being taken off the network.",
+      "techniques": [
+        "T1560.001 Archive Collected Data: Archive via Utility (7-Zip, RAR, tar; Compress-Archive is the PowerShell equivalent, T1560)"
+      ],
+      "benign": "Users and backup scripts archive files routinely.",
+      "triage": [
+        "Check which folders were archived and where the archive was saved.",
+        "Check for network activity or uploads after the archive was created.",
+        "Escalate if sensitive folders were archived unexpectedly."
+      ],
+      "activities": {
+        "col_archive": "creates an archive"
+      }
+    },
+    "Execution": {
+      "id": "TA0002",
+      "detects": "A program with no vendor information run from a user-writable folder (Users, Temp, AppData, ProgramData), or a command shell (cmd, powershell, pwsh, wscript, cscript, mshta) run with an encoded, hidden or download flag.",
+      "why": "Unsigned programs in folders any user can write to, and shells driven with encoded, hidden or download options, are common ways to run unwanted code.",
+      "techniques": [
+        "T1204.002 User Execution: Malicious File (possible)",
+        "T1059 Command and Scripting Interpreter (.001 PowerShell, .003 Windows Command Shell, .005 Visual Basic, .007 JavaScript)",
+        "T1218.005 System Binary Proxy Execution: Mshta (mshta; ATT&CK lists it under Stealth)"
+      ],
+      "benign": "Portable apps, developer builds and some installers run unsigned from Downloads or AppData.",
+      "triage": [
+        "Check the program's path and file name, and whether it was downloaded just before (Host Timeline).",
+        "Get the file's hash and check its reputation.",
+        "Escalate if the program is unknown."
+      ],
+      "activities": {
+        "exec_writable": "runs a program with no vendor information from a user-writable folder",
+        "exec_shellflag": "runs a command shell with an encoded, hidden or download flag"
+      }
+    },
+    "Discovery": {
+      "id": "TA0007",
+      "detects": "A system or network discovery tool being started (net, net1, ipconfig, whoami, nltest, tasklist, netstat, arp, route, nslookup, ping, systeminfo, quser, qwinsta, hostname).",
+      "why": "Before moving further, the user, the machine and the network are usually surveyed with these tools.",
+      "techniques": [
+        "T1033 System Owner/User Discovery (whoami, quser, qwinsta)",
+        "T1082 System Information Discovery (systeminfo, hostname)",
+        "T1016 System Network Configuration Discovery (ipconfig, route, arp)",
+        "T1087.001 Account Discovery: Local Account (net user)",
+        "T1069.001 Permission Groups Discovery: Local Groups (net localgroup)",
+        "T1135 Network Share Discovery (net view, net share)",
+        "T1049 System Network Connections Discovery (netstat)",
+        "T1057 Process Discovery (tasklist)",
+        "T1018 Remote System Discovery (ping, nslookup, net view)",
+        "T1482 Domain Trust Discovery (nltest)"
+      ],
+      "benign": "Very common: IT staff, scripts and users run ping, ipconfig, hostname and whoami every day. On its own this indicator is weak; it matters together with other indicators.",
+      "triage": [
+        "Check which tools ran and whether several ran within a few seconds (a scripted survey).",
+        "Check whether the account is an IT or administrator user.",
+        "Look for other indicators in the same session or on the Host Timeline."
+      ],
+      "activities": {
+        "disc_tool": "runs a system or network discovery tool"
+      }
+    },
+    "Unclassified": {
+      "id": "",
+      "detects": "No indicator rule matched. This alert rests on the models' scores alone (see 'Why the models flagged it' and the SHAP panels).",
+      "why": "The models score how closely the session resembles the labelled attack sessions they were trained on. Behaviour that no rule describes can still score high.",
+      "techniques": [],
+      "benign": "Rare but harmless software or administrator activity can also score high, because it has seldom been seen in the benign history.",
+      "triage": [
+        "Read the process tree from the top: what started what, from which folder, under which account.",
+        "Check the never-seen programs and command lines listed under 'How rare it is'.",
+        "Check the Host Timeline for related alerts.",
+        "If the host owner or IT cannot explain the activity: escalate."
+      ],
+      "activities": {}
+    }
+  }
+}
